@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Teacher Dashboard{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Добро пожаловать, {{ request.user.full_name }}</h1>
+    <p>Роль: Учитель</p>
+</div>
+
+<div class="card">
+    <h2>Студенты</h2>
+    <table class="table">
+        <tr>
+            <th>Логин</th>
+            <th>Баллы</th>
+            <th>Баланс</th>
+        </tr>
+        {% for s in students %}
+        <tr>
+            <td>{{ s.user.username }}</td>
+            <td>{{ s.total_score }}</td>
+            <td>${{ s.balance }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

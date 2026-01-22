@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Students{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Список студентов</h1>
+    <table class="table">
+        <tr>
+            <th>Логин</th>
+            <th>Баллы</th>
+            <th>Баланс</th>
+        </tr>
+        {% for s in students %}
+        <tr>
+            <td>{{ s.username }}</td>
+            <td>{{ s.student_profile.total_score }}</td>
+            <td>${{ s.student_profile.balance }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

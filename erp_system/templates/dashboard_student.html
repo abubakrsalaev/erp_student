@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Главная{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Добро пожаловать, {{ request.user.full_name }}</h1>
+    <p>Роль: Студент</p>
+</div>
+
+<div class="cards">
+    <div class="card card-small">
+        <h2>Баллы</h2>
+        <p style="font-size: 26px;">{{ request.user.student_profile.total_score }}</p>
+    </div>
+    <div class="card card-small">
+        <h2>Баланс</h2>
+        <p style="font-size: 26px;">${{ request.user.student_profile.balance }}</p>
+    </div>
+</div>
+
+<div class="card">
+    <h2>Мои группы</h2>
+    <table class="table">
+        <tr>
+            <th>Группа</th>
+            <th>Учитель</th>
+            <th>Действие</th>
+        </tr>
+        {% for g in groups %}
+        <tr>
+            <td>{{ g.group.name }}</td>
+            <td>{{ g.group.teacher }}</td>
+            <td><a class="btn btn-secondary" href="{% url 'education:group_lessons' g.group.id %}">Открыть</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

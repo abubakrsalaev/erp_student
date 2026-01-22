@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Уроки{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>{{ group.name }}</h1>
+    <p>{{ group.description }}</p>
+
+    <h2>Уроки</h2>
+    <table class="table">
+        <tr>
+            <th>Название</th>
+            <th>Дата</th>
+            <th>Действие</th>
+        </tr>
+        {% for l in lessons %}
+        <tr>
+            <td>{{ l.title }}</td>
+            <td>{{ l.lesson_date }}</td>
+            <td>
+                <a class="btn btn-secondary" href="{% url 'education:lesson_detail' l.id %}">
+                    Открыть
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

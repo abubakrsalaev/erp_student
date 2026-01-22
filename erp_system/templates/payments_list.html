@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Платежи{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Платежи</h1>
+
+    <a class="btn btn-primary" href="{% url 'payments:add_payment' %}">
+        Добавить платеж
+    </a>
+
+    <table class="table">
+        <tr>
+            <th>Сумма</th>
+            <th>Метод</th>
+            <th>Статус</th>
+            <th>Дата</th>
+        </tr>
+        {% for p in payments %}
+        <tr>
+            <td>${{ p.amount }}</td>
+            <td>{{ p.method }}</td>
+            <td>{{ p.status }}</td>
+            <td>{{ p.created_at }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}
